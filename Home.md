@@ -34,6 +34,8 @@ These modifications ensure that when an exception occurs, the datapath can:
 * By introducing these changes, the multicyle datapath becomes capable of handling exceptions, improving the robustness and reliability of the system by allowing it to respond to and recover from unexpected conditions during execution.
 
 ## Modified Controller
+* The modifications to the control state diagram in the processor's controller design address how to handle conditions such as arithmetic overflows and undefined operations, aiming to enhance the system's robustness and reliability by ensuring graceful handling of exceptional circumstances.
+
 <img width="700" alt="300" src="https://github.com/poojarynikitha/DATAPATH/assets/126642704/ab26eb49-206c-48c0-b493-d8f26db84acd">
 
 
