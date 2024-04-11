@@ -52,6 +52,16 @@ These modifications ensure that when an exception occurs, the datapath can:
 
 **Implication:** This modification ensures that the system can gracefully handle illegal instructions by transferring control to a state where appropriate measures can be taken (such as throwing an exception or terminating the program), rather than allowing the processor to execute an undefined state or operation.
 
+### Overall Impact of the Modifications
+
+* These changes illustrate a refinement in the processor's ability to handle exceptional conditions more gracefully. By explicitly managing arithmetic overflows and undefined operations within the controller's state diagram, the modifications aim to improve the robustness and reliability of the system. 
+
+* Such enhancements can be particularly important in environments requiring precise error handling and in scenarios where recovery from an error condition is necessary to ensure continued operation.
+
+
+
+
+
 
 
 
