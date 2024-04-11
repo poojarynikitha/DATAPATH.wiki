@@ -13,5 +13,15 @@
 
 **Implementation**: This is achieved by using an Arithmetic Logic Unit (ALU) operation, where PC and 4 are the operands, and the operation is subtraction. The result is then stored in the EPC. A control signal (likely named something like ew for EPC write) triggers storing the output of the ALU into the EPC.
 
+## 2. Cause Register:
+**Purpose:** Holds a value indicating the cause of the exception, typically 0 or 1, to differentiate between types of exceptions.
+
+**Implementation:** A simple register with a control signal for loading values into it. The specific value (0 or 1) is provided by the controller, which determines the type of exception that has occurred.
+
+## 3. Alternative Source for Next PC Value:
+**Modification:** The existing 3-input multiplexer, which selects the next value for the PC, is expanded to a 4-input multiplexer.
+
+**Purpose:** Allows for the selection of the address of the exception handler as the next PC value, facilitating the transfer of control to exception handling routines.
+
 
 
