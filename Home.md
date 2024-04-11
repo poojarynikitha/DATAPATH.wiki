@@ -38,6 +38,20 @@ These modifications ensure that when an exception occurs, the datapath can:
 
 <img width="700" alt="300" src="https://github.com/poojarynikitha/DATAPATH/assets/126642704/ab26eb49-206c-48c0-b493-d8f26db84acd">
 
+### Handling Arithmetic Overflows
+**Context**: The operation involves arithmetic (addition/subtraction) where there's a potential for overflow.
+
+**Modification:** After performing the arithmetic operation, the decision to branch is postponed until after the result is potentially stored in the register file. This allows for the possibility of storing the arithmetic result even in the event of an overflow.
+
+**Implication:** This approach provides flexibility for programmers who may want to use the overflowed result for some purpose. However, it also introduces the risk of contaminating the register file with erroneous values if the overflowed result is stored without any conditional checks. An alternative approach would be to branch immediately after detection of an overflow, preventing the storage of overflowed results unless explicitly handled.
+
+### Handling Undefined Operations
+**Context:** The point in the control flow where it's determined that an operation does not fit predefined, valid categories (like load, store, branch-equal (beq), or jump (j)).
+
+**Modification:** Introducing a new branch in the control flow to handle undefined or illegal operations. This branch leads to a state specifically designed to address these cases.
+
+**Implication:** This modification ensures that the system can gracefully handle illegal instructions by transferring control to a state where appropriate measures can be taken (such as throwing an exception or terminating the program), rather than allowing the processor to execute an undefined state or operation.
+
 
 
 
