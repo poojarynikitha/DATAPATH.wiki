@@ -23,5 +23,20 @@
 
 **Purpose:** Allows for the selection of the address of the exception handler as the next PC value, facilitating the transfer of control to exception handling routines.
 
+## Overall Process:
+These modifications ensure that when an exception occurs, the datapath can:
+
+* Save the address of the problematic instruction,
+* Identify the cause of the exception,
+* And transfer control to the appropriate exception handler.
+* This setup requires corresponding adjustments in the controller design to recognize when exceptions occur and to transition the machine to new states where these modified datapath components are utilized to handle the exceptions appropriately.
+
+* By introducing these changes, the multicyle datapath becomes capable of handling exceptions, improving the robustness and reliability of the system by allowing it to respond to and recover from unexpected conditions during execution.
+
+
+
+
+
+
 
 
